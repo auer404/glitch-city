@@ -31,7 +31,6 @@ GC.overworld = {
                 }
             }.bind(this), 1);
         }
-
         GC.preloader.task_done();
 
         GC.events.trigger("overworldTileReady", ow_tile);

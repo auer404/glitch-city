@@ -1,8 +1,10 @@
 /***** Glitch City v1.0.3 - auer404 *****/
 
+const abspath_prefix = document.currentScript.src.slice(0, document.currentScript.src.lastIndexOf('/js')) + "/";
+
 const GC = {
 
-    options_file_path: "options.json",
+    options_file_path: abspath_prefix + "data/options.json",
     options: {},
 
     init: function () {
@@ -19,9 +21,9 @@ const GC = {
 
     preloader: {}, // Extended below
 
-    tileset_parser: {}, // Extended in tileset_parser.js
-    tileset_map: {}, // Set in tileset_parser.js
-    tileset_map_get: function () { }, // Extended in tileset_parser.js
+    tileset_parser: {}, // Extended in tileset_parser_lite.js OR tileset_parser.js
+    tileset_map: {}, // Set in tileset_parser_lite.js OR tileset_parser.js
+    tileset_map_get: function () { }, // Extended in tileset_parser_lite.js OR tileset_parser.js
 
     overworld: {}, // Extended in overworld.js
     display: {}, // Extended in display.js
@@ -61,7 +63,7 @@ const GC = {
         }
     },
 
-    tools: {} // Extended in tileset_parser.js / game.js / API.js
+    tools: {} // Extended in game.js / API.js ( / tileset_parser.js )
 }
 
 GC.preloader = {

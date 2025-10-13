@@ -10,9 +10,10 @@
     "block_probability": 15,
 
     "tileset_src_path": "images/tileset32.png",
+    "tileset_map_path":"data/tileset_map.json",
     "src_tile_size": 32,
     "player_tileset_src_path": "images/player-clean.png",
-    "player_sprite_map_path":"player-sprite-map.json",
+    "player_sprite_map_path":"data/player-sprite-map.json",
     "src_player_tile_size": 32,
     
     "player_step_duration": 350,

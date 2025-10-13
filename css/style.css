@@ -16,7 +16,7 @@ body {
     visibility:hidden;
     width:242px;
     height:75px;
-    background-image:url(images/dialogbox-242-75.png);
+    background-image:url(../images/dialogbox-242-75.png);
     top:50%; left:50%;
     transform:translate(-50%,-50%);
     display:flex;

@@ -182,11 +182,11 @@ GC.player = {
         GC.game.unblock_start_tile();
 
         this.sprite_src = document.createElement("img");
-        this.sprite_src.src = GC.options.player_tileset_src_path;
+        this.sprite_src.src = abspath_prefix + GC.options.player_tileset_src_path;
 
         this.sprite_src.addEventListener("load",function(){
             GC.preloader.register(1, true);
-            fetch(GC.options.player_sprite_map_path).then(function(res){
+            fetch(abspath_prefix + GC.options.player_sprite_map_path).then(function(res){
                 res.json().then(function(file_contents){
                 GC.player.sprite_map = file_contents;
                 GC.preloader.task_done();

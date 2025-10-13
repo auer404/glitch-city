@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glitch City - Tileset Parser</title>
+
+    <script src="../js/GC.js" defer></script>
+    <script src="../js/tileset_parser.js" defer></script>
+
+    <script src="js/parser-tool-main.js" defer></script>
+
+    <style>
+        body { font-family:sans-serif; }
+        #log { margin-top:1em; }
+        #loadbar_cnt {
+            display:none;
+            margin:1em; border:1px solid black; height:1em;
+        }
+        #loadbar {
+            height:100%; background:black; width:0;
+        }
+    </style>
+</head>
+
+<body>
+
+   <a href="#" id="download_tsm"><button disabled>Get Tileset Map (no relations)</button></a>
+   <a href="#" id="download_tsm_rel"><button disabled>Get Full Tileset Map</button></a>
+   <hr>
+   <button id="start_scan">Scan relations</button>
+
+   <div id="log"></div>
+   
+   <div id="loadbar_cnt">
+        <div id="loadbar"></div>
+   </div>
+
+</body>
+
+</html>

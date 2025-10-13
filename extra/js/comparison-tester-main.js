@@ -14,9 +14,6 @@ relations :
 - flipped (x / y) <- AUTO
 - rotated <- AUTO
 - nearly same <- AUTO
-- pseudo-flipped
-- pseudo-rotated
-- pseudo-nearlysame
 - frequent neighbor (side / exclusivity) <- patterns
 
 tile : {
@@ -319,3 +316,16 @@ shl_btn.onclick = function() {
     msg += "<br>right half : " + GC.tileset_parser.share_patterns(selected_tiles[0], selected_tiles[1], {x_start:16});
     output (msg);
 }
+
+GC.events.add("tilesetMapReady", function(){
+
+    let saved_selection = localStorage.getItem("selected_tiles");
+
+    if (saved_selection) {
+        selected_tiles = JSON.parse(saved_selection);
+        onSelectionUpdate();
+        draw_ui_canvas();
+        draw_selected_tiles_detail();
+    }
+
+});
