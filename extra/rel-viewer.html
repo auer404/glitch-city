@@ -7,7 +7,7 @@
     <title>Glitch City - Relation viewer</title>
 
     <script src="../js/GC.js" defer></script>
-    <script src="../js/tileset_parser.js" defer></script>
+    <script src="../js/tileset_parser_lite.js" defer></script>
 
     <script src="js/rel-viewer-main.js" defer></script>
 
@@ -21,136 +21,21 @@
         #main-canvas {
             position: absolute;
             top: 0;
-            right: 0;
-        }
-
-        #ui {
-            position: fixed;
             left: 0;
-            top: 0;
-            width: 50%;
-            height: 100%;
-            box-sizing: border-box;
-            padding: 10px;
-            overflow: auto;
-        }
-
-        #hovered_id {
-            position:absolute;
-            top:0; right:0;
-            color:#999999; padding:10px;
-        }
-
-        #tile_details {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        #tile_details h2 {
-            width: 100%;
-        }
-
-        #tile_details canvas {
-            width: 96px;
-            height: 96px;
-            border: 1px solid black;
         }
 
         #ui-canvas {
             position: absolute;
             top: 0;
-            right: 0;
+            left: 0;
             opacity: 0.5;
         }
 
-        div:has(> #log) {
-            display:flex;
-            margin-top:4em;
-            gap:2em;
-            align-items:center;
-        }
-
-        #threshold_settings {
-            width: 50%;
-            box-sizing: border-box;
-        }
         
-        #threshold_settings + div {
-            width:1px;
-            align-self:stretch;
-            background:black;
-        }
-
-        #log {
-            font-size: 0.85em;
-            line-height: 1.5em;
-        }
-
-        p:has(input[type="range"]) {
-            display: flex;
-            font-size: 0.85em;
-            justify-content: stretch;
-            align-items: center;
-            gap: 5px;
-        }
-
-        p:has(input[type="range"]) label {
-            width: 100%;
-        }
     </style>
 </head>
 
 <body>
-
-    <div id="ui">
-        <div id="hovered_id"></div>
-
-        <div id="tile_details"></div>
-
-        <div>
-
-            <div id="threshold_settings">
-
-                <h3>Thresholds :</h3>
-
-                <p><label>Similar 1</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="similar_1"> <span>0.00</span></p>
-
-                <p><label>Similar 2</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="similar_2"> <span>0.00</span></p>
-
-                <p><label>Similar 3</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="similar_3"> <span>0.00</span></p>
-
-                <p><label>Similar localized</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="similar_localized"> <span>0.00</span></p>
-
-                <p><label>Similar flip</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="similar_flip"> <span>0.00</span></p>
-
-                <p><label>Similar rotate</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="similar_rotate"> <span>0.00</span></p>
-
-                <p><label>Share flip</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="share_flip"> <span>0.00</span></p>
-
-                <p><label>Share rotate</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="share_rotate"> <span>0.00</span></p>
-
-                <p><label>Share blur</label><input class="threshold" type="range" step="0.01" min="0" max="1"
-                        data-threshold="share_blur"> <span>0.00</span></p>
-
-            </div>
-
-            <div></div>
-
-            <div id="log"></div>
-
-        </div>
-
-    </div>
 
     <canvas id="main-canvas"></canvas>
 

@@ -7,22 +7,134 @@
     <title>Glitch City - Overworld Tester</title>
 
     <script src="../js/GC.js" defer></script>
-    <script src="../js/tileset_parser.js" defer></script>
+    <script src="../js/tileset_parser_lite.js" defer></script>
     <script src="../js/overworld.js" defer></script>
 
     <script src="js/overworld-tester.js" defer></script>
 
     <style>
-    body{
-        margin:0;
-        font-family: sans-serif;
-    }
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color:#f5f5f5;
+        }
+
+        #ui {
+            position:fixed; top:0; right:0;
+            height:100%; background-color:rgba(255,255,255,0.85);
+            padding:20px;
+            border-left:25px solid #666666;
+            display:flex; flex-direction:column;
+            justify-content:center;
+            transform:translateX(calc(100% - 25px));
+            opacity:0.5;
+            transition:transform 0.5s, opacity 0.5s;
+        }
+
+        #ui.notready {
+            transform:translateX(100%);
+        }
+
+        #ui:hover {
+            transform:none; opacity:1;
+        }
+
+        #ui::after {
+            content:"OPTIONS";
+            position:absolute; left:-53px;
+            color:white; letter-spacing:1.25px;
+            top:50%;
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        
+        #ui p {
+            margin-top:0.5em; margin-bottom:0.5em;
+            display:flex; gap:10px;
+            justify-content: space-between;
+        }
+
+        #ui p#summary , #ui p:has(button) {
+            display:block;
+        }
+
+        #ui button {
+            margin-right:10px;
+        }
+
+        #summary {
+            color:#666666;
+            line-height:1.5em;
+        }
+
+        #ui p label {
+            width:100%;
+        }
+
+        #ui p span {
+            width:50px; text-align:right;
+        }
+
+        #ui hr {
+            width:100%;
+        }
     </style>
 </head>
 
 <body>
 
     <canvas id="main-canvas"></canvas>
+
+    <div id="ui" class="notready">
+
+        <p id="summary"></p>
+
+        <hr>
+
+        <p><label>tile_rows : </label><input type="range" min="1" max="9" data-option="tile_rows"><span></span></p>
+
+        <p><label>tile_columns : </label><input type="range" min="1" max="9" data-option="tile_columns"><span></span>
+        </p>
+
+        <p><label>panel_rows : </label><input type="range" min="1" max="25" data-option="panel_rows"><span></span></p>
+
+        <p><label>panel_columns : </label><input type="range" min="1" max="25" data-option="panel_columns"><span></span>
+        </p>
+
+        <hr>
+
+        <p><label>initial_tile_id : </label><input type="range" min="0" data-option="initial_tile_id" data-max="tiles.length"><span></span></p>
+
+        <p><label>initial_gap_tolerance : </label><input type="range" min="0"
+                data-option="initial_gap_tolerance" data-max="tiles.length"><span></span></p>
+
+        <p><label>propagation_gap_tolerance : </label><input type="range" min="0"
+                data-option="propagation_gap_tolerance" data-max="tiles.length"><span></span></p>
+
+        <p><label>max_gap_tolerance : </label><input type="range" min="0" data-option="max_gap_tolerance" data-max="tiles.length"><span></span>
+        </p>
+
+        <p><label>big_gap_probability : </label><input type="range" min="0" max="100"
+                data-option="big_gap_probability"><span></span></p>
+
+        <p><label>repeat_probability : </label><input type="range" min="0" max="100"
+                data-option="repeat_probability"><span></span></p>
+
+        <hr>
+
+        <p>
+            <button id="prod_reset_btn">Default options</button>
+            <button id="hard_reset_btn">Reset options</button>
+        </p>
+
+        <hr>
+
+        <p><button id="rebuild_btn">Rebuild</button></p>
+
+        <hr>
+
+        <p><a  id="download_btn" href="#"><button>Get options.json</button></a></p>
+
+    </div>
 
 </body>
 
