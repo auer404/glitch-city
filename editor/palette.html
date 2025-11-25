@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glitch City Map Editor - Tile Palette</title>
+
+    <script src="../js/GC.js" defer></script>
+    <script src="../js/tileset_parser_lite.js" defer></script>
+    <script src="../js/overworld.js" defer></script>
+
+    <script src="js/palette.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color:#ffff6fff;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #palette-ui-canvas {
+            opacity: 0.5;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <canvas id="palette-canvas"></canvas>
+    <canvas id="palette-ui-canvas"></canvas>
+
+    <!-- <canvas id="main-canvas"></canvas>
+    <canvas id="ui-canvas"></canvas> -->
+
+</body>
+
+</html>
